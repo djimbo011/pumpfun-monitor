@@ -1,0 +1,15 @@
+services:
+  curvewatch:
+    build: .
+    # HOST and PORT from .env pick where the container is published; inside it the relay listens on 0.0.0.0:8787.
+    ports:
+      - "${HOST:-127.0.0.1}:${PORT:-8787}:8787"
+    environment:
+      UPSTREAM_WS: ${UPSTREAM_WS:-wss://api.mainnet-beta.solana.com,wss://api.mainnet-beta.solana.com}
+      UPSTREAM_HTTP: ${UPSTREAM_HTTP:-https://api.mainnet-beta.solana.com}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-*}
+      MAX_CLIENTS: ${MAX_CLIENTS:-100}
+      MAX_SUBSCRIPTIONS_PER_CLIENT: ${MAX_SUBSCRIPTIONS_PER_CLIENT:-64}
+      HTTP_RATE_PER_SECOND: ${HTTP_RATE_PER_SECOND:-10}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    restart: unless-stopped

@@ -1,0 +1,99 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  animation: enter var(--medium) var(--ease);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.item:hover {
+  background: var(--surface-1);
+}
+
+.item[aria-current="true"] {
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 4px 10px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.top > :first-child {
+  flex: 1;
+}
+
+.age {
+  flex: none;
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.bottom {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.curve {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flag {
+  color: var(--sell);
+  white-space: nowrap;
+}
+
+.trades {
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

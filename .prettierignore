@@ -1,0 +1,5 @@
+dist
+node_modules
+public/replay
+recordings
+package-lock.json

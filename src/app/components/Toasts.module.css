@@ -1,0 +1,81 @@
+.stack {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow:
+    var(--shadow-pop),
+    inset 0 0 0 1px var(--line-strong);
+  pointer-events: auto;
+  animation: rise var(--medium) var(--ease);
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px 12px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.rule {
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.title {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 8px 8px 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-3);
+}
+
+.close:hover {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 899px) {
+  .stack {
+    bottom: 72px;
+  }
+}

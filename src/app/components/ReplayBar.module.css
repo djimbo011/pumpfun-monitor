@@ -1,0 +1,85 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-1);
+}
+
+.scrubber {
+  --played: 0%;
+  width: min(360px, 32vw);
+  height: 16px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--played), var(--surface-3) var(--played));
+}
+
+.scrubber::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--played), var(--surface-3) var(--played));
+}
+
+.scrubber::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 2px solid var(--surface-1);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--text-1);
+}
+
+.scrubber::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--surface-1);
+  border-radius: 50%;
+  background: var(--text-1);
+}
+
+.time {
+  min-width: 84px;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.note {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live {
+  margin-left: auto;
+}
+
+@media (max-width: 899px) {
+  .bar {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .scrubber {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .time {
+    min-width: 0;
+    white-space: nowrap;
+  }
+}

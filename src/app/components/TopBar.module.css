@@ -1,0 +1,167 @@
+.bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--topbar-h);
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.name {
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.statusWrap {
+  position: relative;
+  flex: none;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.status:hover {
+  background: var(--surface-3);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--text-3);
+  transition: opacity var(--medium) var(--ease);
+}
+
+.status[data-state="live"] .dot {
+  background: var(--buy);
+}
+
+.status[data-state="reconnecting"] .dot {
+  background: var(--accent);
+}
+
+.status[data-state="offline"] .dot {
+  background: var(--sell);
+}
+
+.status[data-state="replaying"] .dot {
+  background: var(--text-2);
+}
+
+.status[data-fresh="quiet"][data-state="live"] .dot,
+.status[data-fresh="quiet"][data-state="replaying"] .dot {
+  opacity: 0.45;
+}
+
+.endpoint {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.stats dt {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex: none;
+}
+
+.actions > :first-child {
+  margin-right: 8px;
+}
+
+.details {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.detailList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--text-sm);
+}
+
+.detailRow dt {
+  color: var(--text-3);
+}
+
+.detailRow dd {
+  margin: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detailError {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--sell-soft);
+  color: var(--text-1);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.detailNote {
+  margin: 0;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}

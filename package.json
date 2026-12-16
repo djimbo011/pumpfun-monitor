@@ -1,0 +1,56 @@
+{
+  "name": "pumpfun-monitor",
+  "version": "1.0.0",
+  "description": "Curvewatch: a real-time pump.fun monitor that decodes launches, trades, migrations and PumpSwap pool events straight from Solana RPC logs.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "dev:web": "vite",
+    "relay": "node --env-file-if-exists=.env server/main.ts",
+    "build": "tsc -b && vite build",
+    "start": "node --env-file-if-exists=.env server/main.ts --serve dist",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "node scripts/smoke.ts",
+    "record": "node scripts/record.ts",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "lucide-react": "1.92.0",
+    "playwright-core": "1.59.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@babel/core": "7.29.19"
+  }
+}

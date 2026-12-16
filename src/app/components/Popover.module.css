@@ -1,0 +1,29 @@
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 40;
+  max-width: calc(100vw - 16px);
+  max-height: min(72vh, 640px);
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow:
+    var(--shadow-pop),
+    inset 0 0 0 1px var(--line-strong);
+  animation: rise var(--medium) var(--ease);
+}
+
+.start {
+  left: 0;
+}
+
+.end {
+  right: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
